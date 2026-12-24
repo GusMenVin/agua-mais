@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Água+</string>
+    <string name="title_activity_main">Água+</string>
+    <string name="package_name">com.aguamais.app</string>
+    <string name="custom_url_scheme">com.aguamais.app</string>
+    <string name="widget_water_desc">Total de água de hoje com botão de copo</string>
+</resources>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EFF6FF"><title>Água+</title>
+<style>
+:root{color-scheme:light;--bg:#EFF6FF;--card:#fff;--ink:#0B2239;--muted:#5B7A94;--line:rgba(11,60,100,.12);--fill:rgba(14,116,233,.10);--accent:#0E74E9;--accent2:#22C3EE;--danger:#D70015;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#06121F;--card:#0D2136;--ink:#EAF6FF;--muted:#93B4CC;--line:rgba(140,200,255,.16);--fill:rgba(34,195,238,.14);--accent:#2E9BFF;--accent2:#22C3EE}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Roboto,"Segoe UI",system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:10px 16px 44px}
+header{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 4px 6px}
+h1{margin:0;font-size:34px;font-weight:800;letter-spacing:-.8px}h1 span{color:var(--accent)}
+.slogan{margin:2px 0 0;color:var(--muted);font-size:15px}
+.round{border:0;background:var(--fill);width:38px;height:38px;border-radius:50%;font-size:17px;cursor:pointer}
+.hero{background:linear-gradient(150deg,var(--accent),var(--accent2));border-radius:28px;color:#fff;padding:24px 20px;text-align:center;box-shadow:0 14px 34px rgba(14,116,233,.32);margin:12px 0 16px}
+.ring{position:relative;width:196px;height:196px;margin:2px auto 6px}
+.ring svg{transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.big{font-size:42px;font-weight:800;line-height:1}.big small{font-size:18px;font-weight:600;opacity:.85}
+.goal{opacity:.92;font-size:15px;margin-top:6px}.pct{font-weight:700;margin-top:2px}
+.msg{font-size:15px;opacity:.95}
+.cap{margin:20px 6px 8px;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.chip{border:0;background:var(--card);color:var(--accent);border-radius:18px;padding:16px 4px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 2px 10px rgba(11,60,100,.07)}
+.chip small{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-top:2px}
+.chip:active{transform:scale(.96)}
+.card{background:var(--card);border-radius:22px;padding:6px 16px;box-shadow:0 2px 10px rgba(11,60,100,.06)}
+.row{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:.5px solid var(--line)}
+.row:last-child{border-bottom:0}.row label{flex:1;font-size:16px}
+.row input[type=number],.row input[type=time]{border:0;background:var(--fill);border-radius:10px;padding:9px 10px;font:inherit;color:var(--ink);width:112px;text-align:center}
+.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)}
+select{border:0;background:var(--fill);border-radius:10px;padding:9px;font:inherit;color:var(--ink)}
+.btn{width:100%;border:0;border-radius:16px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px;background:var(--accent);color:#fff}
+.btn.ghost{background:var(--fill);color:var(--accent)}
+.btn.danger{background:transparent;color:var(--danger)}
+.btn:active{opacity:.75}
+.bars{display:flex;align-items:flex-end;gap:10px;height:132px;padding:14px 4px 4px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.bar i{display:block;width:100%;max-width:34px;border-radius:9px 9px 4px 4px;background:linear-gradient(var(--accent2),var(--accent));min-height:4px}
+.bar.today i{background:linear-gradient(#7FE3FF,var(--accent))}
+.bar span{font-size:12px;color:var(--muted);font-weight:700;text-transform:capitalize}
+.bar b{font-size:11px;color:var(--muted);font-weight:600}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:flex;justify-content:space-between;padding:12px 2px;border-bottom:.5px solid var(--line);font-size:16px}
+.log li:last-child{border-bottom:0}.log time{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:20px 6px}
+.ver{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
+.tabs{display:flex;background:var(--fill);border-radius:14px;padding:4px;gap:4px;margin:10px 0 4px}
+.tab{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:800;font-size:16px;padding:11px;border-radius:11px;cursor:pointer}
+.tab.on{background:var(--card);color:var(--accent);box-shadow:0 2px 8px rgba(11,60,100,.10)}
+.cups{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cup{border:2px solid transparent;background:var(--card);color:var(--ink);border-radius:16px;padding:13px 2px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 2px 10px rgba(11,60,100,.07)}
+.cup small{display:block;color:var(--muted);font-size:11px;font-weight:700}
+.cup.sel{background:var(--accent);color:#fff;border-color:var(--accent)}
+.cup.sel small{color:#DFF2FF}
+.drink{display:flex;flex-direction:column;align-items:center;margin:20px 0 4px}
+.drinkbtn{width:122px;height:122px;border-radius:50%;border:0;background:linear-gradient(150deg,var(--accent),var(--accent2));font-size:59px;cursor:pointer;box-shadow:0 16px 36px rgba(14,116,233,.38);transition:transform .12s}
+.drinkbtn:active{transform:scale(.92)}
+.drinklabel{margin-top:12px;font-weight:800;font-size:17px}
+.drinkhint{color:var(--muted);font-size:14px}
+.actions2{display:flex;gap:10px;margin-top:18px}.actions2 .btn{flex:1}
+@keyframes slideL{from{transform:translateX(36px);opacity:.35}to{transform:none;opacity:1}}
+@keyframes slideR{from{transform:translateX(-36px);opacity:.35}to{transform:none;opacity:1}}
+.slideL{animation:slideL .22s ease}.slideR{animation:slideR .22s ease}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translateX(-50%) translateY(16px);background:rgba(8,40,70,.95);color:#fff;padding:11px 16px;border-radius:14px;font-size:15px;opacity:0;transition:.25s;pointer-events:none;max-width:90%;z-index:30}
+.toast.show{opacity:1;transform:translateX(-50%)}
+</style></head><body>
+<div class="wrap">
+<header><div><h1>Água <span>+</span></h1><p class="slogan">sua hidratação diária</p></div>
+<button class="round" id="themeBtn" aria-label="Alternar tema">🌙</button></header>
+<div class="tabs"><button class="tab on" id="tabHome">💧 Hoje</button><button class="tab" id="tabHist">📊 Histórico</button></div>
+<div id="pageHome">
+<section class="hero">
+<div class="ring"><svg width="196" height="196" viewBox="0 0 196 196">
+<circle cx="98" cy="98" r="86" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="15"/>
+<circle id="ringFg" cx="98" cy="98" r="86" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="540"/>
+</svg><div class="c"><div class="big"><span id="todayMl">0</span><small> ml</small></div>
+<div class="goal">de <span id="goalMl">2000</span> ml</div><div class="pct" id="pct">0%</div></div></div>
+<div class="msg" id="msg">Vamos começar? Beba o primeiro copo 💧</div>
+</section>
+<div class="cap">Tamanho do copo</div>
+<div class="cups" id="cups"></div>
+<section class="card" style="margin-top:12px"><div class="row"><label for="custom">Outro tamanho (ml)</label>
+<input type="number" id="custom" min="50" max="2000" placeholder="350">
+<button class="chip" id="useCustom" style="padding:10px 16px">Usar</button></div></section>
+<div class="drink"><button class="drinkbtn" id="drinkBtn" aria-label="Registrar copo de água">🥤</button>
+<div class="drinklabel">Copo: <span id="cupLabel">250</span> ml</div>
+<div class="drinkhint">Toque para registrar um copo</div></div>
+<div class="actions2"><button class="btn ghost" id="undo">↩ Desfazer</button><button class="btn danger" id="reset" style="background:var(--fill)">🗑 Zerar hoje</button></div>
+</div>
+<div id="pageHist" style="display:none">
+<div class="cap">Últimos 7 dias</div>
+<section class="card"><div class="bars" id="bars"></div>
+<div class="row"><label>Média por dia</label><b id="avg">0 L</b></div></section>
+<div class="cap">Registros de hoje</div>
+<section class="card"><ul class="log" id="log"></ul></section>
+<div class="cap">Meta e lembretes</div>
+<section class="card">
+<div class="row"><label for="goal">Meta diária (L)</label><input type="number" id="goal" min="0.5" max="10" step="0.1"></div>
+<div class="row"><label for="remOn">Lembretes de água</label><input type="checkbox" id="remOn"></div>
+<div class="row"><label for="remEvery">Notificação a cada</label><select id="remEvery">
+<option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option>
+<option value="60">1 hora</option><option value="90">1h30</option><option value="120">2 horas</option></select></div>
+<div class="row"><label for="remStart">Horário inicial</label><input type="time" id="remStart"></div>
+<div class="row"><label for="remEnd">Horário final</label><input type="time" id="remEnd"></div>
+</section>
+<button class="btn ghost" id="testNotif">Testar notificação</button>
+<button class="btn ghost" id="exportBtn">Exportar Excel (.xlsx)</button>
+</div>
+<div class="ver">Água+ · versão 2.7.0</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+var KEY="agua-mais-v1",TKEY="agua-mais-tema";
+var $=function(id){return document.getElementById(id)};
+var state={goal:2000,cupMl:250,entries:[],rem:{on:false,every:60,start:"08:00",end:"22:00"}};
+try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);if(p&&Array.isArray(p.entries))state=p}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast("Não foi possível salvar")}}
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},2300)}
+function dayKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function todayEntries(){var k=dayKey(new Date());return state.entries.filter(function(e){return dayKey(new Date(e.at))===k})}
+function sum(list){return list.reduce(function(a,e){return a+e.ml},0)}
+function fmtL(ml){return (ml/1000).toFixed(ml%1000?2:1).replace(".",",")+" L"}
+function applyTheme(t){document.documentElement.setAttribute("data-theme",t);$("themeBtn").textContent=t==="dark"?"🌙":"☀️";
+document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#06121F":"#EFF6FF"}
+var savedTheme=null;try{savedTheme=localStorage.getItem(TKEY)}catch(e){}
+applyTheme(savedTheme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+$("themeBtn").onclick=function(){var n=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";applyTheme(n);try{localStorage.setItem(TKEY,n)}catch(e){}};
+[150,200,250,300,500].forEach(function(ml){var b=document.createElement("button");b.className="cup";b.dataset.ml=ml;
+b.innerHTML=ml+"<small>ml</small>";b.onclick=function(){state.cupMl=ml;save();render()};$("cups").appendChild(b)});
+$("useCustom").onclick=function(){var ml=Math.round(Number($("custom").value));
+if(!ml||ml<50||ml>2000){toast("Valor entre 50 e 2000 ml");return}
+state.cupMl=ml;$("custom").value="";save();render();toast("Copo personalizado: "+ml+" ml")};
+$("drinkBtn").onclick=function(){add(state.cupMl)};
+var currentTab="home";
+$("tabHome").onclick=function(){showTab("home")};
+$("tabHist").onclick=function(){showTab("hist")};
+function showTab(t,dir){if(t===currentTab&&dir)return;currentTab=t;
+$("pageHome").style.display=t==="home"?"":"none";$("pageHist").style.display=t==="hist"?"":"none";
+$("tabHome").classList.toggle("on",t==="home");$("tabHist").classList.toggle("on",t==="hist");window.scrollTo(0,0);
+var pg=t==="home"?$("pageHome"):$("pageHist");pg.classList.remove("slideL","slideR");void pg.offsetWidth;
+if(dir)pg.classList.add(dir<0?"slideL":"slideR")}
+/* Deslize lateral para trocar de aba: esquerda -> Histórico, direita -> Hoje */
+var touchX=null,touchY=null;
+document.addEventListener("touchstart",function(e){
+if(e.touches.length!==1){touchX=null;return}
+var tag=(e.target&&e.target.tagName)||"";
+if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA"){touchX=null;return}
+touchX=e.touches[0].clientX;touchY=e.touches[0].clientY},{passive:true});
+document.addEventListener("touchend",function(e){
+if(touchX===null||!e.changedTouches.length)return;
+var dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
+touchX=null;
+if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*0.6)return;
+if(dx<0)showTab("hist",-1);else showTab("home",1)},{passive:true});
+function add(ml){if(!ml||ml<1||ml>5000){toast("Informe um valor entre 1 e 5000 ml");return}
+state.entries.push({ml:ml,at:Date.now()});save();render();
+var total=sum(todayEntries());
+toast(total>=state.goal?"Meta alcançada! 🎉":"+"+ml+" ml registrado 💧")}
+$("undo").onclick=function(){var t=todayEntries();if(!t.length){toast("Nenhum copo hoje para desfazer");return}
+var last=t[t.length-1];state.entries.splice(state.entries.indexOf(last),1);save();render();toast("Último copo removido")};
+$("reset").onclick=function(){if(!todayEntries().length){toast("Hoje já está zerado");return}
+if(!confirm("Os registros de hoje serão removidos. O histórico dos outros dias será mantido."))return;
+var k=dayKey(new Date());state.entries=state.entries.filter(function(e){return dayKey(new Date(e.at))!==k});save();render();toast("Hoje zerado")};
+
+function widgetPlugin(){var C=window.Capacitor;return C&&C.Plugins&&C.Plugins.WaterWidget}
+function syncWidget(){var wp=widgetPlugin();if(!wp)return;
+wp.setState({totalMl:sum(todayEntries()),goalMl:state.goal,cupMl:state.cupMl}).catch(function(){})}
+var importingWidget=false;
+function importWidgetCups(){var wp=widgetPlugin();if(!wp||importingWidget)return;importingWidget=true;
+wp.getState().then(function(r){
+var q=(r&&r.pendingQueue)||"",added=0;
+if(q){q.split(",").forEach(function(part){var bits=part.split(":");
+var ml=Number(bits[0]),at=Number(bits[1]);
+if(ml>0&&at>0&&!state.entries.some(function(e){return e.at===at&&e.ml===ml})){
+state.entries.push({ml:ml,at:at});added++}});
+if(added){state.entries.sort(function(a,b){return a.at-b.at});save()}}
+return wp.clearPending().then(function(){importingWidget=false;render();
+if(added)toast(added+" copo(s) do widget registrado(s) 💧")});
+}).catch(function(){importingWidget=false})}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)importWidgetCups()});
+function render(){
+var t=todayEntries(),total=sum(t),pct=state.goal?(total>=state.goal?100:Math.min(99,Math.floor(total/state.goal*100))):0;
+$("todayMl").textContent=total;$("goalMl").textContent=state.goal;$("pct").textContent=pct+"%";
+$("ringFg").style.strokeDashoffset=String(540-540*pct/100);
+$("msg").textContent=total>=state.goal?"Meta alcançada, parabéns! 🎉":pct>=75?"Quase lá, falta pouco!":pct>=40?"Bom ritmo, continue assim!":pct>0?"Vamos lá, um copo de cada vez 💧":"Vamos começar? Beba o primeiro copo 💧";
+$("goal").value=(state.goal/1000).toFixed(1);
+$("cupLabel").textContent=state.cupMl;
+Array.prototype.forEach.call($("cups").children,function(b){var sel=Number(b.dataset.ml)===state.cupMl;
+b.classList.toggle("sel",sel);b.querySelector("small").textContent=sel?"ml ✓":"ml"});
+$("remOn").checked=!!state.rem.on;$("remEvery").value=String(state.rem.every);
+$("remStart").value=state.rem.start;$("remEnd").value=state.rem.end;
+var days=[],now=new Date();
+for(var i=6;i>=0;i--){var d=new Date(now);d.setDate(now.getDate()-i);var k=dayKey(d);
+days.push({d:d,ml:sum(state.entries.filter(function(e){return dayKey(new Date(e.at))===k})),today:i===0})}
+var max=Math.max(state.goal,Math.max.apply(null,days.map(function(x){return x.ml})));
+$("bars").innerHTML=days.map(function(x){var h=Math.max(3,Math.round(x.ml/max*78));
+return '<div class="bar'+(x.today?" today":"")+'"><b>'+fmtL(x.ml)+'</b><i style="height:'+h+'px"></i><span>'+x.d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","")+'</span></div>'}).join("");
+$("avg").textContent=fmtL(Math.round(days.reduce(function(a,x){return a+x.ml},0)/7));
+$("log").innerHTML=t.length?t.slice().reverse().map(function(e){
+return "<li><span>💧 "+e.ml+" ml</span><time>"+new Date(e.at).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+"</time></li>"}).join("")
+:'<li class="empty">Nenhum registro hoje ainda.</li>';
+syncWidget();
+}
+$("goal").onchange=function(){var v=parseFloat($("goal").value);if(!v||v<0.5||v>10){toast("Meta entre 0,5 e 10 L");render();return}
+state.goal=Math.round(v*1000);save();render();toast("Meta diária atualizada")};
+function plugin(){var C=window.Capacitor;return C&&C.Plugins&&C.Plugins.Reminders}
+function applyReminders(showToast){
+var p=plugin();
+if(!p){if(showToast)toast("Lembretes funcionam no aplicativo Android");return}
+p.configure(state.rem).then(function(){if(showToast)toast(state.rem.on?"Lembretes ativados":"Lembretes desativados")},
+function(){toast("Não foi possível configurar os lembretes")})}
+["remOn","remEvery","remStart","remEnd"].forEach(function(id){$(id).onchange=function(){
+state.rem={on:$("remOn").checked,every:parseInt($("remEvery").value,10),start:$("remStart").value||"08:00",end:$("remEnd").value||"22:00"};
+save();applyReminders(true)}});
+$("testNotif").onclick=function(){var p=plugin();if(!p){toast("Teste funciona no aplicativo Android");return}
+p.test().then(function(){toast("Notificação de teste enviada")},function(){toast("Permita as notificações nas configurações")})};
+function crc32(buf){var table=crc32.t;if(!table){table=crc32.t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;table[n]=c>>>0}}
+var crc=0xFFFFFFFF;for(var i=0;i<buf.length;i++)crc=table[(crc^buf[i])&255]^(crc>>>8);return (crc^0xFFFFFFFF)>>>0}
+function zipStore(files){var enc=new TextEncoder(),parts=[],central=[],offset=0;
+files.forEach(function(f){var name=enc.encode(f.name),data=enc.encode(f.data),crc=crc32(data);
+var h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);
+h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);
+parts.push(new Uint8Array(h.buffer),name,data);
+var c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);
+c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,offset,true);
+central.push(new Uint8Array(c.buffer),name);offset+=30+name.length+data.length});
+var cenSize=central.reduce(function(a,p){return a+p.length},0);
+var end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);
+end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cenSize,true);end.setUint32(16,offset,true);
+return new Blob(parts.concat(central,[new Uint8Array(end.buffer)]),{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"})}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function sheet(rows){return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+
+rows.map(function(r,i){return '<row r="'+(i+1)+'">'+r.map(function(v,j){var ref=String.fromCharCode(65+j)+(i+1);
+return typeof v==="number"?'<c r="'+ref+'"><v>'+v+"</v></c>":'<c r="'+ref+'" t="inlineStr"><is><t>'+esc(v)+"</t></is></c>"}).join("")+"</row>"}).join("")+"</sheetData></worksheet>"}
+$("exportBtn").onclick=function(){
+if(!state.entries.length){toast("Sem histórico para exportar");return}
+var now=new Date(),week=[];
+for(var i=6;i>=0;i--){var d=new Date(now);d.setDate(now.getDate()-i);var k=dayKey(d);
+var list=state.entries.filter(function(e){return dayKey(new Date(e.at))===k});
+week.push({d:d,k:k,ml:sum(list),cups:list.length})}
+var weekMl=week.reduce(function(a,x){return a+x.ml},0);
+function dateLabel(d){return d.toLocaleDateString("pt-BR")}
+var blob=zipStore([
+{name:"[Content_Types].xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'},
+{name:"_rels/.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+{name:"xl/workbook.xml",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Semana" sheetId="1" r:id="rId1"/><sheet name="Resumo" sheetId="2" r:id="rId2"/></sheets></workbook>'},
+{name:"xl/_rels/workbook.xml.rels",data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/></Relationships>'},
+{name:"xl/worksheets/sheet1.xml",data:sheet([["Água+ — Últimos 7 dias"],["Período",dateLabel(week[0].d)+" a "+dateLabel(week[6].d)],[],
+["Data","Dia da semana","Litros de água no dia (L)","Mililitros (ml)","Copos","Meta (L)","% da meta"]]
+.concat(week.map(function(x){return [dateLabel(x.d),x.d.toLocaleDateString("pt-BR",{weekday:"long"}),x.ml/1000,x.ml,x.cups,state.goal/1000,(x.ml>=state.goal?Math.round(x.ml/state.goal*100):Math.min(99,Math.floor(x.ml/state.goal*100)))]}))
+.concat([[],["Total de litros no período (7 dias)",weekMl/1000],["Média por dia (L)",weekMl/7000]]))},
+{name:"xl/worksheets/sheet2.xml",data:sheet([["Água+ — Resumo da semana"],["Período",dateLabel(week[0].d)+" a "+dateLabel(week[6].d)],
+["Total de litros no período (L)",weekMl/1000],["Média por dia (L)",weekMl/7000],
+["Meta diária atual (L)",state.goal/1000],
+["Dias que bateram a meta",week.filter(function(x){return x.ml>=state.goal}).length],
+["Total de copos na semana",week.reduce(function(a,x){return a+x.cups},0)]])}
+]);
+var name="agua-mais-"+dayKey(new Date())+".xlsx";
+var C=window.Capacitor;
+if(C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins.Filesystem&&C.Plugins.Share){
+blob.arrayBuffer().then(function(buf){var bytes=new Uint8Array(buf),bin="";
+for(var i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+return C.Plugins.Filesystem.writeFile({path:name,data:btoa(bin),directory:"CACHE"})})
+.then(function(r){return C.Plugins.Share.share({title:name,dialogTitle:"Salvar ou compartilhar",url:r.uri})})
+.then(function(){toast("Excel pronto ✓")},function(e){if(!/cancel/i.test(String(e&&e.message||e)))toast("Não foi possível exportar")});
+}else{var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();toast("Download iniciado")}};
+render();applyReminders(false);importWidgetCups();
+})();
+</script></body></html>

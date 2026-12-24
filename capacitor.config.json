@@ -1,0 +1,8 @@
+{
+  "appId": "com.aguamais.app",
+  "appName": "Água+",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#EFF6FF"
+  }
+}
